@@ -12,6 +12,8 @@ There's two key advantages in this: the creation of artifacts is well defined an
 
 There's a few banana skins on the path, so please stick to the following instructions.
 
+**Note:** all releases are "created by the same user". This is due to how uploadtool works, it needs a personal access token. We have not (yet) created a bot user on GitHub for the task, so it looks like the ever same person creates all the entries on the GitHub release page. This is expected and normal behavior.
+
 
 ## Create release candidate
 
