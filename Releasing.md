@@ -1,4 +1,4 @@
-Welcome, dear fellow release manager! You came to this page to see how to release the application, right? Let me tell you the good news: a fair bit of it is automated, you just need to stick to a small process.
+Welcome, dear fellow release manager! You came to this page to see how to release the application, right? Let me tell you the good news: a fair bit of it is automated, you just need to stick to a short process.
 
 
 ## About
@@ -22,6 +22,8 @@ To create a release candidate, all you have to do is create a tag with a special
 You can create the tag on GitHub or locally and push it, it doesn't matter at all. Just make sure the tag is known to GitHub. That'll trigger a Travis build.
 
 Once the tag build has finished, Travis should have called uploadtool to automatically create the release on the GitHub release page. Now, if you want to, you can edit the description and e.g., insert the changelog. Please do not remove the Travis build log link, it's often useful to have that nearby.
+
+**Note:** uploadtool overwrites an existing release description with the build log link. You should wait for the build to finish before changing the description of a GitHub release. Otherwise, it may be lost. (It makes sense to have a backup of the changelog around, too).
 
 That's it! Your prerelease is now finished.
 
