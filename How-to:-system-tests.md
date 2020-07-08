@@ -64,7 +64,7 @@ public class MySystemTestCase extends SystemTestBase {
 }
 ```
 
-Doesn't seem too hard to use, does it? Let's have a closer look at the new classes respectively methodsused in this example.
+Doesn't seem too hard to use, does it? Let's have a closer look at the new classes respectively methods used in this example.
 
 First of all, an `ArgumentsBuilder` is used to compose a `String` array. It is pretty similar to a regular `StringBuilder`, but its methods are designed to make adding typical CLI parameters easier (for instance, options like `-o myvalue`). In our example, we don't use any of these flags yet.
 
