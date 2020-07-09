@@ -118,7 +118,11 @@ This example has been copied from the source code of the `GetAllCommandTest`. Th
 
 The `get` command used in this example prints YAML to `stdout`. Therefore, the test reads that in again and validates that the YAML matches what we'd expect. Finally, it checks that *something* was logged (it doesn't evaluate the contents in depth here), and that the execution was apparently successful (we trust the program to exit with an error code otherwise).
 
-It is noteworthy that we use try-with-resources rather than setup/teardown functions to manage the space. It has shown that tests frameworks in Java aren't necessarily good at running teardown properly when exceptions occur. Using this idiom pretty much ensures that the cleanup is attempted, and it's an acceptable amount of duplicate code in every test case (classic try-finally would be more elaborate). Might be optimized in the future.
+It is noteworthy that we use "try-with-resources" rather than setup/teardown functions to manage the space. It has shown that tests frameworks in Java aren't necessarily good at running teardown properly when exceptions occur. Using this idiom pretty much ensures that the cleanup is attempted, and it's an acceptable amount of duplicate code in every test case (classic try-finally would be more elaborate). Might be optimized in the future.
+
+To create services or applications for testing purposes, `SpaceManager` provides two methods: `requestCreationOfApplication(ApplicationBean)`               and `requestCreationOfService(ServiceBean)`. You might wonder about the strange names: yes, those methods don't actually create anything directly, but schedule requests to create entities in the test space. The idea is that you can schedule the creation of all your objects and then have them be created concurrently by the space manager, ideally reducing the overall runtime cost. You need to run `createRequestedEntities()` in order to perform the creation operations.
+
+One noteworthy feature of the space manager is that it can clean up its space completely. As an author of a test, you do not need to worry about removing anything you'd created on CF. When used with the "try-with-resources" approach, the space and everything it contains are cleaned up automatically, no matter whether your test succeeds or not.
 
 Now that we learned how to write basic system tests and perform operations on CF, let's have a closer look at the objects used to call and returned by the `run*` methods. The following section provides an overview about those classes.
 
